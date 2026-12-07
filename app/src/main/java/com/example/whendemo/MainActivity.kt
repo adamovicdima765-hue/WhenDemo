@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.sp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
             MaterialTheme {
                 DayOfWeekApp()
@@ -29,6 +30,10 @@ class MainActivity : ComponentActivity() {
 fun DayOfWeekApp() {
     var dayNumber by remember { mutableStateOf("") }
 
+    var result by remember {
+        mutableStateOf("Здесь появится название дня недели")
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -36,6 +41,7 @@ fun DayOfWeekApp() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
         Text(
             text = "Дни недели",
             fontSize = 28.sp
@@ -54,15 +60,34 @@ fun DayOfWeekApp() {
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
             onClick = {
-                // Здесь позже добавим определение дня недели
+                val number = dayNumber.toIntOrNull()
+
+                result = when (number) {
+                    1 -> "Понедельник"
+                    2 -> "Вторник"
+                    3 -> "Среда"
+                    4 -> "Четверг"
+                    5 -> "Пятница"
+                    6 -> "Суббота"
+                    7 -> "Воскресенье"
+                    else -> "Ошибка! Введите число от 1 до 7."
+                }
             },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Определить день недели")
         }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = result,
+            fontSize = 20.sp
+        )
     }
 }
