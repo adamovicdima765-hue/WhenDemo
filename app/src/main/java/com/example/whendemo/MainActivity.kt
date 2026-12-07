@@ -54,5 +54,15 @@ fun DayOfWeekApp() {
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                // Здесь позже добавим определение дня недели
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Определить день недели")
+        }
     }
 }
