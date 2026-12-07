@@ -65,7 +65,7 @@ fun DayOfWeekApp() {
 
         Button(
             onClick = {
-                val number = dayNumber.toIntOrNull()
+                val number = dayNumber.trim().toIntOrNull()
 
                 result = when (number) {
                     1 -> "Понедельник"
